@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>HTTP Status Codes · HTTP Field Guide</title>
+<meta name="description" content="A quick reference to all 46 response codes defined in RFC 9110.">
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("http-guide-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+<link rel="stylesheet" href="./assets/guide.css">
+<script src="./assets/guide.js" defer></script>
+<noscript><style>.controls,#theme,#copy,.divider{display:none}</style></noscript>
+</head>
+<body class="directory">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap top">
+    <a class="brand" href="./"><img src="./assets/mark.svg" width="32" height="32" alt="">HTTP Field Guide</a>
+    <nav aria-label="Site">
+      <a class="rfc" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15" target="_blank" rel="noopener noreferrer"><svg class="icon i-book" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M12 6c-2.4-2-6.2-2.8-10-2v15c3.8-.8 7.6 0 10 2 2.4-2 6.2-2.8 10-2V4c-3.8-.8-7.6 0-10 2Zm0 0v15"/></svg><span>RFC 9110</span><svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <span class="divider" aria-hidden="true"></span>
+      <button type="button" id="theme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon i-moon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z"/></svg><svg class="icon i-sun" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <div class="hero">
+    <div class="intro"><h1>HTTP Status Codes<span class="stop">.</span></h1><p>A quick reference to all 46 response codes defined in RFC 9110.</p></div>
+    <svg class="server-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 178" fill="none" aria-hidden="true" focusable="false">
+<defs>
+  <pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor" opacity=".33"/></pattern>
+  <radialGradient id="trans"><stop stop-color="white"/><stop offset=".65" stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="fade"><rect width="420" height="178" fill="url(#trans)"/></mask>
+  <pattern id="hash" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="#22211f" stroke-width="1.5"/></pattern>
+  <g id="packet" stroke="var(--draw)" stroke-width="1.65" stroke-linejoin="round">
+    <path d="M0 0 14-8 28 0 14 8Z" fill="#ff794b"/>
+    <path d="M0 0 14 8V23L0 15Z" fill="#ff5a23"/>
+    <path d="M14 8 28 0V15L14 23Z" fill="#d64416"/>
+    <path d="M14 8 28 0V15L14 23Z" fill="url(#hash)"/>
+  </g>
+  <g id="unit" stroke="var(--draw)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0 81-37 154-3 73 34Z" fill="var(--cap)"/>
+    <path d="M0 0 73 34V53L0 19Z" fill="#fffdf7"/>
+    <path d="m73 34 81-37v19L73 53Z" fill="#e0dfd8"/>
+    <path d="m73 34 81-37v19L73 53Z" fill="url(#hash)" opacity=".9"/>
+    <g transform="matrix(1 .465 0 1 0 0)" fill="#272623" stroke="none">
+      <rect x="9" y="6" width="26" height="7" rx="1.8"/>
+      <rect x="12" y="8.7" width="12" height="1.6" rx=".8" fill="#faf9f4"/>
+      <circle cx="48" cy="9.7" r="2.2"/>
+      <circle cx="55" cy="9.7" r="2.2"/>
+      <circle cx="62" cy="9.7" r="2.2" fill="#fb5925"/>
+    </g>
+  </g>
+</defs>
+<rect x="0" y="0" width="420" height="178" fill="url(#halftone)" mask="url(#fade)"/>
+<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45">
+  <g stroke-dasharray="4 5">
+    <path d="m13 107 43-21 57 27 45-22"/>
+    <path d="m56 86 67-32 26 12"/>
+    <path d="m263 109 68 32 66-32"/>
+    <path d="m274 91 68-33 30 14 34-16"/>
+    <path d="m99 144 29-14 40 19 17-8"/>
+  </g>
+  <g stroke-width="1.8">
+    <path d="m99 101 10 1-4 8m15-49 3-7-10 1m192 16 9 1-4 7m52 48-10-1 3-8"/>
+    <path d="M47 52h8m-4-4v8m39 74h-8m4-4v8m220-99h8m-4-4v8m81 58h8m-4-4v8"/>
+  </g>
+  <circle cx="13" cy="107" r="3.2" fill="var(--paper)"/>
+  <circle cx="408" cy="55" r="3.2" fill="var(--paper)"/>
+  <circle cx="331" cy="141" r="3.2" fill="var(--paper)"/>
+  <circle cx="99" cy="144" r="3.2" fill="var(--paper)"/>
+</g>
+<use href="#packet" x="42" y="70"/>
+<use href="#packet" x="329" y="42"/>
+<g transform="translate(136 49)" stroke-width="1.9" stroke-linejoin="round">
+  <path d="m-9 69 81-38 80 37-81 38Z" transform="translate(0 10)" fill="currentColor" opacity=".18"/>
+  <path d="m0 63 73 34 81-37v8L73 105 0 71Z" fill="#232220" stroke="var(--draw)"/>
+  <use href="#unit" y="47" style="--cap:#373633"/>
+  <path d="M6 40 73 71l75-34v10L73 82 6 51Z" fill="#242320"/>
+  <use href="#unit" y="23.5" style="--cap:#373633"/>
+  <path d="M6 17 73 48l75-34v10L73 59 6 28Z" fill="#242320"/>
+  <use href="#unit" style="--cap:#ff5a25"/>
+  <g stroke="#242320" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64-7 48 1l16 7m24-19 17 7-16 8M72 10l10-25"/>
+  </g>
+  <g stroke="#242320" stroke-width="2.25" stroke-linecap="round">
+    <path d="m115-5 8 3m-13 0 8 3m-13 0 8 3m-13 0 8 3m-13 0 8 3"/>
+  </g>
+</g>
+</svg>
+
+  </div>
+  <section class="controls" aria-label="Find a status code">
+    <div class="search" role="search">
+      <svg class="icon i-search" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      <input type="search" name="q" id="query" aria-label="Search by status code, name, or usage" placeholder="Search by code, name, or usage…" autocomplete="off" spellcheck="false" autocapitalize="off" aria-keyshortcuts="/" aria-controls="rows">
+      <kbd aria-hidden="true">/</kbd>
+      <button type="button" id="clear-query" aria-label="Clear search" title="Clear search" hidden><svg class="icon i-x" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="actions">
+      <div class="filters" role="group" aria-label="Filter by status class"><button type="button" data-class="all" aria-pressed="true">All <span class="quantity">46</span></button><button type="button" data-class="1xx" class="family-1" aria-pressed="false" aria-label="1xx 2 codes, Informational" title="Informational"><span class="dot"></span>1xx <span class="quantity">2</span></button><button type="button" data-class="2xx" class="family-2" aria-pressed="false" aria-label="2xx 7 codes, Successful" title="Successful"><span class="dot"></span>2xx <span class="quantity">7</span></button><button type="button" data-class="3xx" class="family-3" aria-pressed="false" aria-label="3xx 9 codes, Redirection" title="Redirection"><span class="dot"></span>3xx <span class="quantity">9</span></button><button type="button" data-class="4xx" class="family-4" aria-pressed="false" aria-label="4xx 22 codes, Client error" title="Client error"><span class="dot"></span>4xx <span class="quantity">22</span></button><button type="button" data-class="5xx" class="family-5" aria-pressed="false" aria-label="5xx 6 codes, Server error" title="Server error"><span class="dot"></span>5xx <span class="quantity">6</span></button></div>
+      <div class="summary">
+        <button id="reset" type="button" hidden><svg class="icon i-reset" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M3.7 10A8.6 8.6 0 1 1 6 18M3.5 4v6h6"/></svg> Reset</button>
+        <span role="status" aria-live="polite" aria-atomic="true" id="count">46 codes</span>
+      </div>
+    </div>
+  </section>
+  <div class="table-frame">
+    <table aria-label="HTTP status codes">
+      <thead><tr>
+        <th scope="col" class="num" id="order" aria-sort="ascending"><button type="button" id="sort" title="Sort by code, descending">Code <svg class="icon i-down" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button></th>
+        <th scope="col" class="name">Official name</th>
+        <th scope="col" class="family">Class</th>
+        <th scope="col" class="cache"><button id="explain" aria-expanded="false" aria-controls="cache-note">Cacheable <svg class="icon i-info" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
+          <div id="cache-note" hidden><strong>Cacheable by default?</strong><p><strong>Yes</strong> means a cache may estimate how long a response stays fresh when no lifetime is specified. Method rules and explicit cache controls still apply. <strong>No</strong> alone does not forbid storage. <a class="source" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.1" rel="noopener noreferrer" target="_blank">RFC 9110 §15.1<svg class="icon i-out" width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p></div>
+        </th>
+        <th scope="col" class="sec">RFC 9110</th>
+        <th scope="col" class="go"><span class="sr-only">Details</span></th>
+      </tr></thead>
+      <tbody id="rows"><tr data-code="100" data-usage="Tell the client to send the request body once the headers pass initial checks." class="family-1">
+  <td class="num"><span class="code">100</span></td>
+  <th scope="row" class="name"><a data-entry href="100/" aria-label="100 Continue"><span data-name>Continue</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Informational</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.2.1" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.2.1, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.2.1<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="101" data-usage="Confirm a requested switch and name the new protocol in the Upgrade header." class="family-1">
+  <td class="num"><span class="code">101</span></td>
+  <th scope="row" class="name"><a data-entry href="101/" aria-label="101 Switching Protocols"><span data-name>Switching Protocols</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Informational</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.2.2" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.2.2, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.2.2<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="200" data-usage="Confirm a successful request, such as a GET that returns a web page." class="family-2">
+  <td class="num"><span class="code">200</span></td>
+  <th scope="row" class="name"><a data-entry href="200/" aria-label="200 OK"><span data-name>OK</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Successful</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.1" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.3.1, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.3.1<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="201" data-usage="Confirm that the request created one or more resources." class="family-2">
+  <td class="num"><span class="code">201</span></td>
+  <th scope="row" class="name"><a data-entry href="201/" aria-label="201 Created"><span data-name>Created</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Successful</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.2" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.3.2, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.3.2<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="202" data-usage="Acknowledge a request the server has accepted but has yet to finish processing." class="family-2">
+  <td class="num"><span class="code">202</span></td>
+  <th scope="row" class="name"><a data-entry href="202/" aria-label="202 Accepted"><span data-name>Accepted</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Successful</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.3.3, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.3.3<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="203" data-usage="Indicate that a proxy changed the content of the origin server’s 200 response." class="family-2">
+  <td class="num"><span class="code">203</span></td>
+  <th scope="row" class="name"><a data-entry href="203/" aria-label="203 Non-Authoritative Information"><span data-name>Non-Authoritative Information</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Successful</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.4" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.3.4, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.3.4<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="204" data-usage="Confirm that the request succeeded and there is no response body to send." class="family-2">
+  <td class="num"><span class="code">204</span></td>
+  <th scope="row" class="name"><a data-entry href="204/" aria-label="204 No Content"><span data-name>No Content</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Successful</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.5" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.3.5, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.3.5<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="205" data-usage="Ask the client to reset its form or view after a successful request." class="family-2">
+  <td class="num"><span class="code">205</span></td>
+  <th scope="row" class="name"><a data-entry href="205/" aria-label="205 Reset Content"><span data-name>Reset Content</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Successful</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.6" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.3.6, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.3.6<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="206" data-usage="Return one or more parts of a resource in response to a range request." class="family-2">
+  <td class="num"><span class="code">206</span></td>
+  <th scope="row" class="name"><a data-entry href="206/" aria-label="206 Partial Content"><span data-name>Partial Content</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Successful</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.7" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.3.7, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.3.7<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="300" data-usage="Let the client choose among several versions of a resource, each with its own URI." class="family-3">
+  <td class="num"><span class="code">300</span></td>
+  <th scope="row" class="name"><a data-entry href="300/" aria-label="300 Multiple Choices"><span data-name>Multiple Choices</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Redirection</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.1" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.4.1, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.4.1<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="301" data-usage="Redirect to a new permanent URI when the client may change POST to GET." class="family-3">
+  <td class="num"><span class="code">301</span></td>
+  <th scope="row" class="name"><a data-entry href="301/" aria-label="301 Moved Permanently"><span data-name>Moved Permanently</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Redirection</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.2" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.4.2, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.4.2<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="302" data-usage="Redirect to a temporary URI when the client may change POST to GET." class="family-3">
+  <td class="num"><span class="code">302</span></td>
+  <th scope="row" class="name"><a data-entry href="302/" aria-label="302 Found"><span data-name>Found</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Redirection</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.3" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.4.3, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.4.3<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="303" data-usage="Direct the client to fetch the result from another resource using GET or HEAD." class="family-3">
+  <td class="num"><span class="code">303</span></td>
+  <th scope="row" class="name"><a data-entry href="303/" aria-label="303 See Other"><span data-name>See Other</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Redirection</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.4" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.4.4, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.4.4<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="304" data-usage="Confirm that a cached copy is still valid after a conditional GET or HEAD." class="family-3">
+  <td class="num"><span class="code">304</span></td>
+  <th scope="row" class="name"><a data-entry href="304/" aria-label="304 Not Modified"><span data-name>Not Modified</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Redirection</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.5" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.4.5, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.4.5<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="305" data-usage="Avoid this deprecated code because setting a proxy through a response is unsafe." class="family-3">
+  <td class="num"><span class="code">305</span></td>
+  <th scope="row" class="name"><a data-entry href="305/" aria-label="305 Use Proxy Deprecated"><span data-name>Use Proxy</span> <span class="flag">Deprecated</span></a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Redirection</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.6" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.4.6, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.4.6<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="306" data-usage="Avoid 306, an unused and reserved code retired from an earlier HTTP version." class="family-3">
+  <td class="num"><span class="code">306</span></td>
+  <th scope="row" class="name"><a data-entry href="306/" aria-label="306 (Unused) Unused and reserved"><span data-name>(Unused)</span> <span class="flag">Unused and reserved</span></a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Redirection</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.7" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.4.7, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.4.7<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="307" data-usage="Redirect temporarily and require the client to keep the original request method." class="family-3">
+  <td class="num"><span class="code">307</span></td>
+  <th scope="row" class="name"><a data-entry href="307/" aria-label="307 Temporary Redirect"><span data-name>Temporary Redirect</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Redirection</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.8" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.4.8, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.4.8<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="308" data-usage="Redirect permanently and require the client to keep the original request method." class="family-3">
+  <td class="num"><span class="code">308</span></td>
+  <th scope="row" class="name"><a data-entry href="308/" aria-label="308 Permanent Redirect"><span data-name>Permanent Redirect</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Redirection</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.9" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.4.9, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.4.9<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="400" data-usage="Reject a request with a client error such as invalid syntax or message framing." class="family-4">
+  <td class="num"><span class="code">400</span></td>
+  <th scope="row" class="name"><a data-entry href="400/" aria-label="400 Bad Request"><span data-name>Bad Request</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.1, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.1<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="401" data-usage="Send a WWW-Authenticate challenge when credentials are missing or invalid." class="family-4">
+  <td class="num"><span class="code">401</span></td>
+  <th scope="row" class="name"><a data-entry href="401/" aria-label="401 Unauthorized"><span data-name>Unauthorized</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.2, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.2<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="402" data-usage="Avoid 402 because RFC 9110 reserves it for future use." class="family-4">
+  <td class="num"><span class="code">402</span></td>
+  <th scope="row" class="name"><a data-entry href="402/" aria-label="402 Payment Required Reserved for future use"><span data-name>Payment Required</span> <span class="flag">Reserved for future use</span></a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.3" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.3, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.3<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="403" data-usage="Indicate that the server understands the request but refuses to fulfill it." class="family-4">
+  <td class="num"><span class="code">403</span></td>
+  <th scope="row" class="name"><a data-entry href="403/" aria-label="403 Forbidden"><span data-name>Forbidden</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.4, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.4<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="404" data-usage="Report that the server cannot find the resource or will not reveal that it exists." class="family-4">
+  <td class="num"><span class="code">404</span></td>
+  <th scope="row" class="name"><a data-entry href="404/" aria-label="404 Not Found"><span data-name>Not Found</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.5, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.5<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="405" data-usage="List supported methods in the Allow header if a resource rejects a known method." class="family-4">
+  <td class="num"><span class="code">405</span></td>
+  <th scope="row" class="name"><a data-entry href="405/" aria-label="405 Method Not Allowed"><span data-name>Method Not Allowed</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.6" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.6, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.6<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="406" data-usage="Decline when no version meets the client’s preferences and no default is offered." class="family-4">
+  <td class="num"><span class="code">406</span></td>
+  <th scope="row" class="name"><a data-entry href="406/" aria-label="406 Not Acceptable"><span data-name>Not Acceptable</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.7" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.7, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.7<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="407" data-usage="Send a Proxy-Authenticate challenge when the client must authenticate to a proxy." class="family-4">
+  <td class="num"><span class="code">407</span></td>
+  <th scope="row" class="name"><a data-entry href="407/" aria-label="407 Proxy Authentication Required"><span data-name>Proxy Authentication Required</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.8" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.8, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.8<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="408" data-usage="Report that the server timed out before receiving the full request." class="family-4">
+  <td class="num"><span class="code">408</span></td>
+  <th scope="row" class="name"><a data-entry href="408/" aria-label="408 Request Timeout"><span data-name>Request Timeout</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.9" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.9, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.9<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="409" data-usage="Flag a conflict with the resource’s current state, such as a competing edit." class="family-4">
+  <td class="num"><span class="code">409</span></td>
+  <th scope="row" class="name"><a data-entry href="409/" aria-label="409 Conflict"><span data-name>Conflict</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.10" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.10, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.10<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="410" data-usage="Indicate that the resource is no longer available and is unlikely to return." class="family-4">
+  <td class="num"><span class="code">410</span></td>
+  <th scope="row" class="name"><a data-entry href="410/" aria-label="410 Gone"><span data-name>Gone</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.11" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.11, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.11<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="411" data-usage="Reject a request that lacks a required Content-Length header." class="family-4">
+  <td class="num"><span class="code">411</span></td>
+  <th scope="row" class="name"><a data-entry href="411/" aria-label="411 Length Required"><span data-name>Length Required</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.12" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.12, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.12<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="412" data-usage="Stop the requested action when a header condition such as If-Match fails." class="family-4">
+  <td class="num"><span class="code">412</span></td>
+  <th scope="row" class="name"><a data-entry href="412/" aria-label="412 Precondition Failed"><span data-name>Precondition Failed</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.13" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.13, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.13<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="413" data-usage="Reject a request whose body exceeds the server’s size limit." class="family-4">
+  <td class="num"><span class="code">413</span></td>
+  <th scope="row" class="name"><a data-entry href="413/" aria-label="413 Content Too Large"><span data-name>Content Too Large</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.14" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.14, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.14<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="414" data-usage="Reject a request whose target URI exceeds the server’s length limit." class="family-4">
+  <td class="num"><span class="code">414</span></td>
+  <th scope="row" class="name"><a data-entry href="414/" aria-label="414 URI Too Long"><span data-name>URI Too Long</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.15" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.15, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.15<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="415" data-usage="Reject a media type or encoding the resource does not support for this method." class="family-4">
+  <td class="num"><span class="code">415</span></td>
+  <th scope="row" class="name"><a data-entry href="415/" aria-label="415 Unsupported Media Type"><span data-name>Unsupported Media Type</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.16" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.16, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.16<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="416" data-usage="Reject ranges if none can be served or too many are small or overlapping." class="family-4">
+  <td class="num"><span class="code">416</span></td>
+  <th scope="row" class="name"><a data-entry href="416/" aria-label="416 Range Not Satisfiable"><span data-name>Range Not Satisfiable</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.17" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.17, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.17<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="417" data-usage="Report that a server cannot meet a requirement in the Expect header." class="family-4">
+  <td class="num"><span class="code">417</span></td>
+  <th scope="row" class="name"><a data-entry href="417/" aria-label="417 Expectation Failed"><span data-name>Expectation Failed</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.18" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.18, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.18<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="418" data-usage="Avoid 418, now unused and reserved after widespread use as a joke." class="family-4">
+  <td class="num"><span class="code">418</span></td>
+  <th scope="row" class="name"><a data-entry href="418/" aria-label="418 (Unused) Unused and reserved"><span data-name>(Unused)</span> <span class="flag">Unused and reserved</span></a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.19" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.19, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.19<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="421" data-usage="Reject a request the server cannot answer authoritatively for the target URI." class="family-4">
+  <td class="num"><span class="code">421</span></td>
+  <th scope="row" class="name"><a data-entry href="421/" aria-label="421 Misdirected Request"><span data-name>Misdirected Request</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.20" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.20, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.20<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="422" data-usage="Reject well-formed content of a known type if its instructions cannot be processed." class="family-4">
+  <td class="num"><span class="code">422</span></td>
+  <th scope="row" class="name"><a data-entry href="422/" aria-label="422 Unprocessable Content"><span data-name>Unprocessable Content</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.21" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.21, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.21<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="426" data-usage="Require a protocol change and name the new protocol in the Upgrade header." class="family-4">
+  <td class="num"><span class="code">426</span></td>
+  <th scope="row" class="name"><a data-entry href="426/" aria-label="426 Upgrade Required"><span data-name>Upgrade Required</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Client error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.22" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.5.22, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.5.22<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="500" data-usage="Report an unexpected server error that prevented the request from succeeding." class="family-5">
+  <td class="num"><span class="code">500</span></td>
+  <th scope="row" class="name"><a data-entry href="500/" aria-label="500 Internal Server Error"><span data-name>Internal Server Error</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Server error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.1" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.6.1, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.6.1<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="501" data-usage="Indicate that the server lacks a feature needed to fulfill the request." class="family-5">
+  <td class="num"><span class="code">501</span></td>
+  <th scope="row" class="name"><a data-entry href="501/" aria-label="501 Not Implemented"><span data-name>Not Implemented</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Server error</span></td>
+  <td class="cache"><span class="cache-value yes"><svg class="icon i-yes" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.7L16.4 9"/></svg><span data-cache>Yes</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.2" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.6.2, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.6.2<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="502" data-usage="Report that a gateway or proxy received an invalid upstream response." class="family-5">
+  <td class="num"><span class="code">502</span></td>
+  <th scope="row" class="name"><a data-entry href="502/" aria-label="502 Bad Gateway"><span data-name>Bad Gateway</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Server error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.3" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.6.3, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.6.3<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="503" data-usage="Report that overload or maintenance has temporarily interrupted service." class="family-5">
+  <td class="num"><span class="code">503</span></td>
+  <th scope="row" class="name"><a data-entry href="503/" aria-label="503 Service Unavailable"><span data-name>Service Unavailable</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Server error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.6.4, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.6.4<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="504" data-usage="Report that a gateway or proxy timed out waiting for an upstream server." class="family-5">
+  <td class="num"><span class="code">504</span></td>
+  <th scope="row" class="name"><a data-entry href="504/" aria-label="504 Gateway Timeout"><span data-name>Gateway Timeout</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Server error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.5" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.6.5, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.6.5<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr><tr data-code="505" data-usage="Reject a request that uses a major HTTP version the server does not support." class="family-5">
+  <td class="num"><span class="code">505</span></td>
+  <th scope="row" class="name"><a data-entry href="505/" aria-label="505 HTTP Version Not Supported"><span data-name>HTTP Version Not Supported</span> </a></th>
+  <td class="family"><span class="class-name"><span class="dot"></span>Server error</span></td>
+  <td class="cache"><span class="cache-value no"><svg class="icon i-no" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></svg><span data-cache>No</span></span></td>
+  <td class="sec"><a data-section class="reference" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.6" target="_blank" rel="noopener noreferrer" aria-label="RFC 9110 section 15.6.6, opens in a new tab"><span aria-hidden="true" class="section-sign"></span>15.6.6<svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></td>
+  <td class="go"><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></td>
+</tr></tbody>
+    </table>
+    <div id="empty" hidden><svg class="icon i-search" width="30" height="30" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><h2>No matching codes</h2><p>Try another search or choose a different class.</p><button type="button">Clear all filters</button></div>
+  </div>
+  <aside class="below"><h2><svg class="icon i-info" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg> Cacheable by default?</h2><p><strong>Yes</strong> means a cache may estimate how long a response stays fresh when no lifetime is specified. Method rules and explicit cache controls still apply. <strong>No</strong> alone does not forbid storage. <a class="source" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.1" rel="noopener noreferrer" target="_blank">RFC 9110 §15.1<svg class="icon i-out" width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p></aside>
+</main>
+<footer class="wrap footer"><span>HTTP Field Guide</span><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">RFC 9110 · HTTP Semantics <svg class="icon i-out" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+</body>
+</html>
