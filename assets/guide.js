@@ -1,21 +1,6 @@
 (() => {
   'use strict';
   const el = (selector) => document.querySelector(selector);
-  const root = document.documentElement;
-  const theme = el('#theme');
-
-  function updateTheme() {
-    const label = root.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
-    theme.title = label;
-    theme.setAttribute('aria-label', label);
-  }
-  updateTheme();
-  theme.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    try { localStorage.setItem('http-guide-theme', root.dataset.theme); } catch {}
-    updateTheme();
-  });
-
   const params = new URLSearchParams(location.search);
   let active = /^[1-5]xx$/.test(params.get('class')) ? params.get('class') : 'all';
   let descending = params.get('sort') === 'desc';
